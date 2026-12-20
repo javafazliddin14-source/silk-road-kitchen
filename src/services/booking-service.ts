@@ -1,6 +1,8 @@
 import { TABLES } from '@/data/tables';
+import { confirm } from '@/models/booking';
 import { BOOKING_LENGTH_MINUTES, TIME_SLOTS, isInPast, toMinutes } from '@/models/time';
-import { Booking, Table } from '@/models/types';
+import { Booking, Customer, OrderItem, Table } from '@/models/types';
+import { sendPreOrder } from '@/services/kitchen';
 
 // The BookingService of the sequence diagram.
 
@@ -38,4 +40,41 @@ export function suggestTimes(
     .sort((a, b) => Math.abs(toMinutes(a) - wanted) - Math.abs(toMinutes(b) - wanted))
     .slice(0, count)
     .sort((a, b) => toMinutes(a) - toMinutes(b));
+}
+
+// Step 14–19 of the sequence diagram: create the booking and the pre-order,
+// confirm it, send the pre-order to the kitchen, return the confirmation.
+// Returns null if the table was taken in the meantime.
+export function createBooking(
+  customer: Customer,
+  tableNumber: number,
+  date: string,
+  time: string,
+  guests: number,
+  items: OrderItem[],
+  allBookings: Booking[]
+): Booking | null {
+  const table = TABLES.find((t) => t.number === tableNumber);
+  if (!table || !isTableFree(table, date, time, allBookings)) {
+    return null;
+  }
+
+  const myBookingsCount = allBookings.filter((b) => b.confirmationNo !== '').length;
+  const number = 1001 + myBookingsCount;
+
+  const booking: Booking = {
+    id: `${Date.now()}`,
+    confirmationNo: `SRK-${number}`,
+    customer,
+    tableNumber,
+    date,
+    time,
+    guests,
+    status: 'requested',
+    preOrder: items.length > 0 ? { createdAt: new Date().toISOString(), items } : undefined,
+  };
+
+  const confirmed = confirm(booking);
+  sendPreOrder(confirmed);
+  return confirmed;
 }

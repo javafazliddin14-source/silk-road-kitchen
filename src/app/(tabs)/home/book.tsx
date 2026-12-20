@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -13,11 +14,16 @@ import { MAX_GUESTS } from '@/data/tables';
 import { TIME_SLOTS, formatDate, isInPast, nextDays } from '@/models/time';
 import { Table } from '@/models/types';
 import { findFreeTable, suggestTimes } from '@/services/booking-service';
+import { useBookingDraft } from '@/state/booking-draft';
+import { useBookings } from '@/state/bookings';
 
 type Result = { kind: 'free'; table: Table } | { kind: 'none'; suggestions: string[] } | null;
 
 // Book a table: date, time, guests, name and phone, then "Find a table".
 export default function BookTableScreen() {
+  const router = useRouter();
+  const { bookings: myBookings } = useBookings();
+  const { setSlot } = useBookingDraft();
   const days = nextDays(7);
   const [date, setDate] = useState(days[0]);
   const [time, setTime] = useState<string | null>(null);
@@ -28,7 +34,8 @@ export default function BookTableScreen() {
   const [result, setResult] = useState<Result>(null);
 
   const times = TIME_SLOTS.filter((slot) => !isInPast(date, slot));
-  const bookings = otherGuestsBookings(days);
+  // Tables are taken by other guests and by the guest's own earlier bookings.
+  const bookings = [...otherGuestsBookings(days), ...myBookings];
 
   // Any change hides the old result.
   function change(update: () => void) {
@@ -49,6 +56,18 @@ export default function BookTableScreen() {
     } else {
       setResult({ kind: 'none', suggestions: suggestTimes(date, wantedTime, guests, bookings) });
     }
+  }
+
+  // Remember the chosen slot and go on to the pre-order.
+  function goToPreOrder(table: Table, chosenTime: string) {
+    setSlot({
+      date,
+      time: chosenTime,
+      guests,
+      tableNumber: table.number,
+      customer: { name: name.trim(), phone: phone.trim() },
+    });
+    router.push('/home/pre-order');
   }
 
   function chooseSuggestion(slot: string) {
@@ -96,6 +115,7 @@ export default function BookTableScreen() {
           <Text style={styles.cardText}>
             {formatDate(date)} at {time}, {guests} {guests === 1 ? 'guest' : 'guests'}
           </Text>
+          <BigButton label="Continue" onPress={() => goToPreOrder(result.table, time)} />
         </View>
       )}
 

@@ -23,12 +23,12 @@ class and sequence diagrams in `docs/uml/`.
 - [x] Book a table screen: date (next 7 days), time, number of guests, name and phone
 - [x] "Find a table": show the free table, or "no free table" with other free times (decision in the user flow)
 
-## Phase 4 — Pre-order and confirmation
-- [ ] Booking in progress shared between screens (React Context)
-- [ ] Dish details: quantity − / + and "Add to pre-order"
-- [ ] Pre-order screen: chosen dishes, quantities, total in UZS, time the kitchen starts cooking; the 2-hour rule
-- [ ] Confirm: create the booking and the pre-order, send the pre-order to the kitchen, get a confirmation number (sequence diagram, steps 13–20)
-- [ ] Booking confirmed screen
+## Phase 4 — Pre-order and confirmation  ✅
+- [x] Booking in progress shared between screens (React Context)
+- [x] Dish details: quantity − / + and "Add to pre-order"
+- [x] Pre-order screen: chosen dishes, quantities, total in UZS, time the kitchen starts cooking; the 2-hour rule
+- [x] Confirm: create the booking and the pre-order, send the pre-order to the kitchen, get a confirmation number (sequence diagram, steps 13–20)
+- [x] Booking confirmed screen
 
 ## Phase 5 — My Bookings
 - [ ] Save bookings on the phone with AsyncStorage
