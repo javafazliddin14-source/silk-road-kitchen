@@ -1,26 +1,40 @@
 # Roadmap
 
 Phases are small: each one is a slice of the app that can be built, checked
-and merged on its own.
+and merged on its own. They follow the user flow in `docs/wireframes/` and the
+class and sequence diagrams in `docs/uml/`.
 
 ## Phase 1 — Home screen
 - [ ] Remove the example code of the Expo template (`npm run reset-project`)
+- [ ] Brand colours and big font sizes in `src/constants/theme.ts`
 - [ ] Tab bar with Home, Menu and My Bookings
 - [ ] Home screen as in `docs/wireframes/`: restaurant name, photo, opening
       hours, "Book a table" and "View menu" buttons
 
 ## Phase 2 — Menu
+- [ ] Types from the class diagram in `src/models/types.ts`
 - [ ] Mock data for menu items, following the `MenuItem` class
 - [ ] Menu screen grouped by category, with photo, name and price in UZS
-- [ ] Dish details screen
+- [ ] Dish details screen: photo, description, price, cooking time
 
 ## Phase 3 — Book a table
-- [ ] TODO: use your wireframes and the sequence diagram
+- [ ] Mock data for the restaurant's tables and for busy evenings (`Table` class)
+- [ ] Booking service: `isFree`, `findFreeTable`, `suggestTimes` (sequence diagram, steps 1–9)
+- [ ] Book a table screen: date (next 7 days), time, number of guests, name and phone
+- [ ] "Find a table": show the free table, or "no free table" with other free times (decision in the user flow)
 
-## Phase 4 — Pre-order
-- [ ] TODO
+## Phase 4 — Pre-order and confirmation
+- [ ] Booking in progress shared between screens (React Context)
+- [ ] Dish details: quantity − / + and "Add to pre-order"
+- [ ] Pre-order screen: chosen dishes, quantities, total in UZS, time the kitchen starts cooking; the 2-hour rule
+- [ ] Confirm: create the booking and the pre-order, send the pre-order to the kitchen, get a confirmation number (sequence diagram, steps 13–20)
+- [ ] Booking confirmed screen
 
 ## Phase 5 — My Bookings
-- [ ] TODO
+- [ ] Save bookings on the phone with AsyncStorage
+- [ ] My Bookings screen: one card per booking with date, time, guests, table, status, dishes and total
+- [ ] Cancel a booking (with a second tap to make sure)
 
-Later (not planned yet): online payment, reviews, loyalty points.
+Later (not planned yet): real photos of the dishes, a server with real tables
+and bookings, a kitchen screen for Malika, SMS reminders, Uzbek and Russian
+translations, online payment, reviews, loyalty points.
