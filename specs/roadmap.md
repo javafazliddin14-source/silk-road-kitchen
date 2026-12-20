@@ -30,10 +30,10 @@ class and sequence diagrams in `docs/uml/`.
 - [x] Confirm: create the booking and the pre-order, send the pre-order to the kitchen, get a confirmation number (sequence diagram, steps 13–20)
 - [x] Booking confirmed screen
 
-## Phase 5 — My Bookings
-- [ ] Save bookings on the phone with AsyncStorage
-- [ ] My Bookings screen: one card per booking with date, time, guests, table, status, dishes and total
-- [ ] Cancel a booking (with a second tap to make sure)
+## Phase 5 — My Bookings  ✅
+- [x] Save bookings on the phone with AsyncStorage
+- [x] My Bookings screen: one card per booking with date, time, guests, table, status, dishes and total
+- [x] Cancel a booking (with a second tap to make sure)
 
 Later (not planned yet): real photos of the dishes, a server with real tables
 and bookings, a kitchen screen for Malika, SMS reminders, Uzbek and Russian
