@@ -11,11 +11,11 @@ class and sequence diagrams in `docs/uml/`.
 - [x] Home screen as in `docs/wireframes/`: restaurant name, photo, opening
       hours, "Book a table" and "View menu" buttons
 
-## Phase 2 — Menu
-- [ ] Types from the class diagram in `src/models/types.ts`
-- [ ] Mock data for menu items, following the `MenuItem` class
-- [ ] Menu screen grouped by category, with photo, name and price in UZS
-- [ ] Dish details screen: photo, description, price, cooking time
+## Phase 2 — Menu  ✅
+- [x] Types from the class diagram in `src/models/types.ts`
+- [x] Mock data for menu items, following the `MenuItem` class
+- [x] Menu screen grouped by category, with photo, name and price in UZS
+- [x] Dish details screen: photo, description, price, cooking time
 
 ## Phase 3 — Book a table
 - [ ] Mock data for the restaurant's tables and for busy evenings (`Table` class)
