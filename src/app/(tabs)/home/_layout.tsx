@@ -7,6 +7,11 @@ export default function HomeStack() {
     <Stack screenOptions={stackOptions}>
       <Stack.Screen name="index" options={{ headerShown: false }} />
       <Stack.Screen name="book" options={{ title: 'Book a table' }} />
+      <Stack.Screen name="pre-order" options={{ title: 'Pre-order' }} />
+      <Stack.Screen
+        name="confirmed"
+        options={{ title: 'Booking confirmed', headerBackVisible: false, headerLeft: () => null, gestureEnabled: false }}
+      />
     </Stack>
   );
 }
