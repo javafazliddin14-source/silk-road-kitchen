@@ -17,11 +17,11 @@ class and sequence diagrams in `docs/uml/`.
 - [x] Menu screen grouped by category, with photo, name and price in UZS
 - [x] Dish details screen: photo, description, price, cooking time
 
-## Phase 3 — Book a table
-- [ ] Mock data for the restaurant's tables and for busy evenings (`Table` class)
-- [ ] Booking service: `isFree`, `findFreeTable`, `suggestTimes` (sequence diagram, steps 1–9)
-- [ ] Book a table screen: date (next 7 days), time, number of guests, name and phone
-- [ ] "Find a table": show the free table, or "no free table" with other free times (decision in the user flow)
+## Phase 3 — Book a table  ✅
+- [x] Mock data for the restaurant's tables and for busy evenings (`Table` class)
+- [x] Booking service: `isFree`, `findFreeTable`, `suggestTimes` (sequence diagram, steps 1–9)
+- [x] Book a table screen: date (next 7 days), time, number of guests, name and phone
+- [x] "Find a table": show the free table, or "no free table" with other free times (decision in the user flow)
 
 ## Phase 4 — Pre-order and confirmation
 - [ ] Booking in progress shared between screens (React Context)
